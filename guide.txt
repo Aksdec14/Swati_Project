@@ -1,0 +1,14 @@
+Steps to run the Mental Health Chatbot:
+
+1. Install Python dependencies (if not already installed):
+   pip install flask flask-cors openai python-dotenv
+
+2. Set environment variables:
+   - OPENAI_API_KEY: Your Groq API key
+   - FLASK_ENV: production (or development)
+
+3. Run the app:
+   python3 app.py
+
+4. Open browser and go to:
+   http://localhost:8080

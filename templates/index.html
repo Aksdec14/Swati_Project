@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindfulBot – Student Mental Wellness</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Merriweather:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0055a4;
+      --primary-light: #1a6fc4;
+      --primary-dark: #003f80;
+      --accent: #00a99d;
+      --accent2: #6db33f;
+      --bg: #f4f7fb;
+      --white: #ffffff;
+      --text: #1a2535;
+      --text-light: #5a6a7e;
+      --border: #dce6f0;
+      --shadow: 0 4px 24px rgba(0, 85, 164, 0.08);
+      --shadow-lg: 0 8px 40px rgba(0, 85, 164, 0.14);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--primary-dark);
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 12px;
+      padding: 6px 0;
+      text-align: center;
+      letter-spacing: .3px;
+    }
+
+    .topbar span {
+      margin: 0 18px;
+    }
+
+    .topbar a {
+      color: #7fc4ff;
+      text-decoration: none;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      background: var(--white);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .nav-logo span.dot {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all .2s;
+    }
+
+    .nav-links a:hover {
+      background: #e8f0fb;
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: white !important;
+      padding: 8px 22px !important;
+      border-radius: 25px !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-light) !important;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--primary);
+      background: none;
+      border: none;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(120deg, #e8f1fb 0%, #f0f8ff 60%, #e0f7f5 100%);
+      padding: 70px 0 0;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Merriweather', serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.3;
+      margin-bottom: 18px;
+    }
+
+    .hero-text h1 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .hero-text p {
+      font-size: 1rem;
+      color: var(--text-light);
+      margin-bottom: 28px;
+      max-width: 480px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: all .25s;
+      border: 2px solid var(--primary);
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 85, 164, .25);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      border: 2px solid var(--primary);
+      transition: all .25s;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 20px 20px 0 0;
+      object-fit: cover;
+      height: 420px;
+      display: block;
+    }
+
+    /* ── QUICK ACCESS CARDS ── */
+    .quick-access {
+      background: var(--white);
+      padding: 0 0 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .quick-cards {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 0 0 14px 14px;
+      overflow: hidden;
+    }
+
+    .quick-card {
+      padding: 28px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      border-right: 1px solid var(--border);
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .quick-card:last-child {
+      border-right: none;
+    }
+
+    .quick-card:hover {
+      background: #f0f6ff;
+    }
+
+    .quick-card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #e8f0fb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .quick-card-text h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .quick-card-text p {
+      font-size: 12.5px;
+      color: var(--text-light);
+    }
+
+    .quick-card-text a {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 6px;
+    }
+
+    .quick-card-text a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── SECTION GENERIC ── */
+    section {
+      padding: 70px 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Merriweather', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+
+    .section-sub {
+      color: var(--text-light);
+      max-width: 560px;
+    }
+
+    /* ── LIBRARY / TOOLS PANEL ── */
+    .tools-section {
+      background: #f0f6ff;
+    }
+
+    .tools-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .tools-sidebar {
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: sticky;
+      top: 80px;
+    }
+
+    .tools-sidebar-header {
+      background: var(--primary);
+      color: white;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .tools-sidebar ul {
+      list-style: none;
+    }
+
+    .tools-sidebar li {
+      padding: 13px 20px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 14px;
+      transition: background .2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tools-sidebar li:hover {
+      background: #e8f0fb;
+      color: var(--primary);
+    }
+
+    .tools-sidebar li.active {
+      background: #e8f0fb;
+      color: var(--primary);
+      font-weight: 700;
+      border-left: 3px solid var(--primary);
+    }
+
+    .tools-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .tool-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform .25s, box-shadow .25s;
+      cursor: pointer;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .tool-card-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .tool-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .tool-card p {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    .tool-card .btn-sm {
+      display: inline-block;
+      margin-top: 14px;
+      background: var(--primary);
+      color: white;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .tool-card .btn-sm:hover {
+      background: var(--primary-light);
+    }
+
+    /* ── INFO CARDS (3-col) ── */
+    .info-section {
+      background: var(--white);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .info-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: all .25s;
+    }
+
+    .info-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+      transform: translateY(-3px);
+    }
+
+    .info-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .info-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+    }
+
+    .info-card p {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 12px;
+    }
+
+    .info-card ul {
+      list-style: none;
+    }
+
+    .info-card ul li {
+      font-size: 13px;
+      color: var(--primary);
+      padding: 3px 0;
+      cursor: pointer;
+    }
+
+    .info-card ul li:hover {
+      text-decoration: underline;
+    }
+
+    /* ── WHY MINDFULBOT ── */
+    .why-section {
+      background: #f8faff;
+    }
+
+    .why-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .why-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .why-images img {
+      width: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      height: 180px;
+    }
+
+    .why-images img:first-child {
+      height: 230px;
+    }
+
+    .why-point {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .why-point-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .why-point h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .why-point p {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    /* ── BREATHING EXERCISE ── */
+    .breathing-section {
+      background: linear-gradient(135deg, #003f80, #0072ce);
+      color: white;
+    }
+
+    .breathing-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .breathing-text h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .breathing-text p {
+      opacity: .85;
+      margin-bottom: 28px;
+    }
+
+    .breathing-anim {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .breathe-circle {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 3px solid rgba(255, 255, 255, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: white;
+      transition: transform 4s ease-in-out;
+      position: relative;
+    }
+
+    .breathe-circle::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      animation: pulse-ring 4s infinite;
+    }
+
+    @keyframes pulse-ring {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: .4
+      }
+
+      50% {
+        transform: scale(1.15);
+        opacity: .1
+      }
+    }
+
+    .breathe-circle.inhale {
+      transform: scale(1.5);
+    }
+
+    .breathe-circle.exhale {
+      transform: scale(1);
+    }
+
+    #breatheLabel {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .breathe-btn {
+      background: white;
+      color: var(--primary);
+      border: none;
+      padding: 10px 30px;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .breathe-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .2);
+    }
+
+    /* ── CHAT SECTION ── */
+    .chat-section {
+      background: var(--bg);
+    }
+
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .chat-sidebar {
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: sticky;
+      top: 80px;
+    }
+
+    .chat-sidebar-header {
+      background: var(--accent);
+      color: white;
+      padding: 16px 18px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .chat-sidebar ul {
+      list-style: none;
+    }
+
+    .chat-sidebar li {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 13.5px;
+      transition: background .2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-sidebar li:hover {
+      background: #e0f7f5;
+      color: var(--accent);
+    }
+
+    .chat-sidebar h5 {
+      padding: 14px 18px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-light);
+    }
+
+    .chat-sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13px;
+      transition: background .2s;
+    }
+
+    .chat-sidebar a:hover {
+      background: #e0f7f5;
+      color: var(--accent);
+    }
+
+    .chat-main {
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-top {
+      padding: 18px 22px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-top-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bot-avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .chat-top-left .info strong {
+      display: block;
+      color: white;
+      font-size: 15px;
+    }
+
+    .chat-top-left .info span {
+      color: rgba(255, 255, 255, .8);
+      font-size: 12px;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6db33f;
+      margin-right: 5px;
+    }
+
+    .mood-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .mood-bar span {
+      color: white;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    #moodStatus {
+      color: #a8e6cf;
+    }
+
+    #chat-box {
+      height: 420px;
+      overflow-y: auto;
+      padding: 20px;
+      background: #f8faff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #chat-box::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    #chat-box::-webkit-scrollbar-track {
+      background: #f0f4f8;
+    }
+
+    #chat-box::-webkit-scrollbar-thumb {
+      background: #c0d0e8;
+      border-radius: 3px;
+    }
+
+    .msg {
+      max-width: 78%;
+      padding: 11px 15px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      animation: fadeUp .3s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .msg.bot {
+      background: white;
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+      align-self: flex-start;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+    }
+
+    .msg.user {
+      background: var(--primary);
+      color: white;
+      border-bottom-right-radius: 4px;
+      align-self: flex-end;
+    }
+
+    .msg .sender {
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .msg.bot .sender {
+      color: var(--accent);
+    }
+
+    .msg.user .sender {
+      color: rgba(255, 255, 255, .7);
+    }
+
+    .typing-indicator span {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: #aaa;
+      border-radius: 50%;
+      margin: 0 2px;
+      animation: bounce .8s infinite;
+    }
+
+    .typing-indicator span:nth-child(2) {
+      animation-delay: .15s
+    }
+
+    .typing-indicator span:nth-child(3) {
+      animation-delay: .3s
+    }
+
+    @keyframes bounce {
+
+      0%,
+      80%,
+      100% {
+        transform: translateY(0)
+      }
+
+      40% {
+        transform: translateY(-7px)
+      }
+    }
+
+    .chat-input-area {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: white;
+    }
+
+    #user-input {
+      flex: 1;
+      padding: 11px 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 30px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border .2s;
+    }
+
+    #user-input:focus {
+      border-color: var(--primary);
+    }
+
+    #send-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    #send-btn:hover {
+      background: var(--primary-light);
+      transform: scale(1.03);
+    }
+
+    /* Mood journal bar */
+    .session-bar {
+      padding: 10px 20px;
+      background: #f0f6ff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-light);
+    }
+
+    .progress-track {
+      width: 180px;
+      height: 6px;
+      background: #dde6f5;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width .4s;
+      border-radius: 3px;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section {
+      background: var(--white);
+    }
+
+    .test-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .stars {
+      color: #f5a623;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .test-card {
+      background: #f8faff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      position: relative;
+      transition: all .25s;
+    }
+
+    .test-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-3px);
+    }
+
+    .test-card::before {
+      content: '"';
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 4rem;
+      color: #e0eaf5;
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .test-card p {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    .test-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .test-author img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .test-author strong {
+      display: block;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .test-author span {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff7e6;
+      border: 1px solid #f5a623;
+      color: #b07d00;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      padding: 60px 0;
+    }
+
+    .cta-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    .cta-inner h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 2.2rem;
+      color: white;
+      margin-bottom: 16px;
+    }
+
+    .cta-inner p {
+      color: rgba(255, 255, 255, .85);
+      margin-bottom: 30px;
+      font-size: 15px;
+    }
+
+    .cta-inner input {
+      padding: 13px 20px;
+      border: none;
+      border-radius: 30px 0 0 30px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      width: 300px;
+      max-width: 100%;
+    }
+
+    .cta-inner .cta-form {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .cta-inner button {
+      background: #f5a623;
+      color: white;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 0 30px 30px 0;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0f2340;
+      color: #a8bbd4;
+      padding: 60px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .footer-col h5 {
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: .5px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 8px;
+    }
+
+    .footer-col a {
+      color: #a8bbd4;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color .2s;
+    }
+
+    .footer-col a:hover {
+      color: #7fc4ff;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #1e3a5f;
+      padding-top: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: 24px;
+      padding-right: 24px;
+      font-size: 12px;
+    }
+
+    .disclaimer-text {
+      font-size: 11.5px;
+      color: #7a95b0;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      margin-top: 16px;
+      padding: 0 24px;
+    }
+
+    /* ── MOOD TRACKER MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .5);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 18px;
+      padding: 32px;
+      max-width: 480px;
+      width: 90%;
+      animation: slideUp .3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0
+      }
+
+      to {
+        transform: none;
+        opacity: 1
+      }
+    }
+
+    .modal h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .modal p {
+      color: var(--text-light);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .mood-emojis {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .mood-emoji {
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 50%;
+      transition: all .2s;
+      border: 2px solid transparent;
+    }
+
+    .mood-emoji:hover,
+    .mood-emoji.selected {
+      border-color: var(--primary);
+      background: #e8f0fb;
+      transform: scale(1.15);
+    }
+
+    .modal textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      resize: vertical;
+      min-height: 90px;
+      outline: none;
+      margin-bottom: 16px;
+    }
+
+    .modal textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      float: right;
+      color: #aaa;
+    }
+
+    .modal-close:hover {
+      color: #333;
+    }
+
+    /* ── THOUGHT RECORD MODAL ── */
+    .thought-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .thought-steps label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .thought-steps input,
+    .thought-steps textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .thought-steps input:focus,
+    .thought-steps textarea:focus {
+      border-color: var(--primary);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px) {
+
+      .hero-inner,
+      .tools-layout,
+      .why-layout,
+      .breathing-inner,
+      .chat-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image {
+        display: none;
+      }
+
+      .quick-cards,
+      .info-grid,
+      .test-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tools-content {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .tools-sidebar {
+        position: relative;
+        top: 0;
+      }
+
+      .chat-sidebar {
+        display: none;
+      }
+    }
+
+    @media(max-width:600px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .hero-text h1 {
+        font-size: 1.8rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+    }
+
+    .nav-mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: white;
+      padding: 16px 24px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .1);
+    }
+
+    .nav-mobile-menu.open {
+      display: flex;
+    }
+
+    .nav-mobile-menu a {
+      padding: 10px 0;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span>🆘 Crisis Helpline: <a href="tel:9152987821">iCall – 9152987821</a></span>
+    <span>|</span>
+    <span>📞 NIMHANS: <a href="tel:080-46110007">080-46110007</a></span>
+    <span>|</span>
+    <span>Available 24×7 for Students</span>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="#home">🧠 MindfulBot<span class="dot">.</span></a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#tools">CBT Tools</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#chat">Chat Now</a></li>
+        <li><a href="#contact" class="nav-cta">Get Support</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger">☰</button>
+    </div>
+    <div class="nav-mobile-menu" id="mobileMenu">
+      <a href="#home">Home</a>
+      <a href="#tools">CBT Tools</a>
+      <a href="#about">About</a>
+      <a href="#chat">Chat Now</a>
+      <a href="#contact">Get Support</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="section-label">Student Mental Wellness Platform</p>
+        <h1>We're here when you need us — for <em>every step</em> of your journey</h1>
+        <p>A CBT-based AI companion helping students manage academic stress, anxiety, and emotional challenges — with
+          real tools, real strategies, and real support.</p>
+        <div class="hero-btns">
+          <a href="#chat" class="btn-primary">Start Chatting Free</a>
+          <a href="#tools" class="btn-outline">Explore CBT Tools</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=700&q=80&fit=crop"
+          alt="Student wellness support" />
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK ACCESS -->
+  <div class="quick-access">
+    <div class="quick-cards">
+      <div class="quick-card" onclick="scrollToSection('chat')">
+        <div class="quick-card-icon">🎓</div>
+        <div class="quick-card-text">
+          <h4>For Students</h4>
+          <p>Talk to MindfulBot about stress, anxiety, or any emotional challenge</p>
+          <a href="#chat">Start a session →</a>
+        </div>
+      </div>
+      <div class="quick-card" onclick="scrollToSection('tools')">
+        <div class="quick-card-icon">🧩</div>
+        <div class="quick-card-text">
+          <h4>CBT Tools & Exercises</h4>
+          <p>Thought records, breathing exercises, mood tracking and more</p>
+          <a href="#tools">Explore tools →</a>
+        </div>
+      </div>
+      <div class="quick-card" onclick="openMoodModal()">
+        <div class="quick-card-icon">📊</div>
+        <div class="quick-card-text">
+          <h4>Mood Check-In</h4>
+          <p>Log how you're feeling and track patterns over time</p>
+          <a href="#">Track mood →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOLS SECTION -->
+  <section class="tools-section" id="tools">
+    <div class="container">
+      <p class="section-label">CBT-Based Tools</p>
+      <h2 class="section-title">Your Mental Wellness Toolkit</h2>
+      <p class="section-sub">Evidence-based Cognitive Behavioral Therapy tools designed specifically for students facing
+        academic and personal challenges.</p>
+      <br><br>
+      <div class="tools-layout">
+        <div class="tools-sidebar">
+          <div class="tools-sidebar-header">🧠 Wellness Library</div>
+          <ul>
+            <li class="active" onclick="filterTools('all')">📋 All Tools</li>
+            <li onclick="filterTools('cbt')">🧩 CBT Techniques</li>
+            <li onclick="filterTools('anxiety')">😰 Anxiety Relief</li>
+            <li onclick="filterTools('stress')">📚 Academic Stress</li>
+            <li onclick="filterTools('sleep')">🌙 Sleep & Rest</li>
+            <li onclick="filterTools('crisis')">🆘 Crisis Resources</li>
+          </ul>
+        </div>
+        <div class="tools-content" id="toolsGrid">
+          <div class="tool-card" data-cat="cbt">
+            <div class="tool-card-icon">🧩</div>
+            <h4>Thought Record</h4>
+            <p>Identify and challenge negative automatic thoughts using the 7-column CBT thought record technique.</p>
+            <button class="btn-sm" onclick="openThoughtRecord()">Start Now</button>
+          </div>
+          <div class="tool-card" data-cat="anxiety">
+            <div class="tool-card-icon">🌬️</div>
+            <h4>Breathing Exercise</h4>
+            <p>4-7-8 and box breathing guided exercises to activate your parasympathetic nervous system instantly.</p>
+            <button class="btn-sm" onclick="scrollToSection('breathing')">Try Exercise</button>
+          </div>
+          <div class="tool-card" data-cat="cbt">
+            <div class="tool-card-icon">📝</div>
+            <h4>Mood Journal</h4>
+            <p>Daily mood logging with emotion wheels to track patterns and identify triggers over time.</p>
+            <button class="btn-sm" onclick="openMoodModal()">Log Mood</button>
+          </div>
+          <div class="tool-card" data-cat="stress">
+            <div class="tool-card-icon">💡</div>
+            <h4>Coping Strategy Library</h4>
+            <p>50+ evidence-based coping strategies for exam stress, social anxiety, procrastination, and more.</p>
+            <button class="btn-sm" onclick="askBot('Give me coping strategies for exam stress')">Get Strategies</button>
+          </div>
+          <div class="tool-card" data-cat="sleep">
+            <div class="tool-card-icon">🌙</div>
+            <h4>Sleep Hygiene Guide</h4>
+            <p>Personalized sleep improvement plan based on student lifestyle patterns and academic schedules.</p>
+            <button class="btn-sm" onclick="askBot('Help me improve my sleep as a student')">Improve Sleep</button>
+          </div>
+          <div class="tool-card" data-cat="crisis">
+            <div class="tool-card-icon">🆘</div>
+            <h4>Crisis Resources</h4>
+            <p>Immediate access to helplines, emergency contacts, and campus counseling services near you.</p>
+            <button class="btn-sm" onclick="askBot('I need crisis resources and helplines for students in India')">View
+              Resources</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO CARDS -->
+  <section class="info-section" id="about">
+    <div class="container">
+      <p class="section-label">How We Help</p>
+      <h2 class="section-title">Support for Every Student Need</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=500&q=80&fit=crop"
+            alt="Manage stress" />
+          <h4>Manage Academic Stress</h4>
+          <p>Personalized support for exam pressure, deadlines, and performance anxiety.</p>
+          <ul>
+            <li onclick="askBot('I am stressed about exams')">→ Exam stress relief</li>
+            <li onclick="askBot('Help me with procrastination')">→ Overcome procrastination</li>
+            <li onclick="askBot('Time management tips for students')">→ Time management</li>
+            <li onclick="askBot('I have deadline anxiety')">→ Deadline anxiety</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500&q=80&fit=crop"
+            alt="Live mentally healthy" />
+          <h4>Build Emotional Resilience</h4>
+          <p>Develop lasting mental strength through CBT-based skill building sessions.</p>
+          <ul>
+            <li onclick="askBot('Help me build self-confidence')">→ Build self-confidence</li>
+            <li onclick="askBot('How to manage anger')">→ Anger management</li>
+            <li onclick="askBot('Improve social skills and reduce social anxiety')">→ Social anxiety</li>
+            <li onclick="askBot('How to stay motivated during difficult times')">→ Stay motivated</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=500&q=80&fit=crop" alt="Get help" />
+          <h4>Need Immediate Help?</h4>
+          <p>Instant access to resources, hotlines, and guided crisis support.</p>
+          <ul>
+            <li onclick="askBot('I am feeling overwhelmed and need help')">→ Feeling overwhelmed</li>
+            <li onclick="askBot('Provide student mental health hotlines in India')">→ Mental health hotlines</li>
+            <li onclick="askBot('How to tell someone I am struggling mentally')">→ Tell someone</li>
+            <li onclick="askBot('Signs I need professional help')">→ When to seek help</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY MINDFULBOT -->
+  <section class="why-section">
+    <div class="container">
+      <div class="why-layout">
+        <div class="why-images">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400&q=80&fit=crop"
+            alt="Students studying" style="grid-row:span 2;" />
+          <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&q=80&fit=crop" alt="Wellness" />
+          <img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=400&q=80&fit=crop" alt="Support" />
+        </div>
+        <div>
+          <p class="section-label">Why MindfulBot</p>
+          <h2 class="section-title">Compassionate support meets evidence-based science</h2>
+          <div class="why-point">
+            <div class="why-point-num">1</div>
+            <div>
+              <h4>Student-Centered Care</h4>
+              <p>Built specifically for the unique pressures of student life — academic stress, identity challenges, and
+                social dynamics.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-num">2</div>
+            <div>
+              <h4>Evidence-Based Techniques</h4>
+              <p>All tools are grounded in Cognitive Behavioral Therapy, the gold standard for treating anxiety and
+                depression.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-num">3</div>
+            <div>
+              <h4>Available 24/7 — No Waiting</h4>
+              <p>Unlike campus counseling centers, MindfulBot is available any time — day or night, weekends included.
+              </p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-num">4</div>
+            <div>
+              <h4>Safe & Non-Judgmental Space</h4>
+              <p>Express your deepest concerns freely. Your conversations are private and your feelings are always valid
+                here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BREATHING SECTION -->
+  <section class="breathing-section" id="breathing">
+    <div class="container">
+      <div class="breathing-inner">
+        <div class="breathing-text">
+          <p
+            style="color:#7fc4ff;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">
+            Instant Calm</p>
+          <h2>Guided Breathing Exercises</h2>
+          <p>Breathing exercises activate your body's relaxation response within 60 seconds. Practice the 4-7-8
+            technique to instantly reduce stress and anxiety.</p>
+          <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap;">
+            <div
+              style="background:rgba(255,255,255,.1);padding:12px 16px;border-radius:10px;font-size:13px;color:white;">
+              <strong style="display:block;font-size:1.1rem;">4-7-8</strong>Breathing
+            </div>
+            <div
+              style="background:rgba(255,255,255,.1);padding:12px 16px;border-radius:10px;font-size:13px;color:white;">
+              <strong style="display:block;font-size:1.1rem;">Box</strong>Breathing
+            </div>
+            <div
+              style="background:rgba(255,255,255,.1);padding:12px 16px;border-radius:10px;font-size:13px;color:white;">
+              <strong style="display:block;font-size:1.1rem;">Belly</strong>Breathing
+            </div>
+          </div>
+        </div>
+        <div class="breathing-anim">
+          <div class="breathe-circle" id="breatheCircle">
+            <span id="breatheLabel">Press Start</span>
+          </div>
+          <div id="breatheCount" style="color:rgba(255,255,255,.7);font-size:13px;">Cycle: 0 / 4</div>
+          <button class="breathe-btn" id="breatheBtn" onclick="toggleBreathing()">▶ Start Exercise</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAT SECTION -->
+  <section class="chat-section" id="chat">
+    <div class="container">
+      <p class="section-label">AI-Powered Support</p>
+      <h2 class="section-title">Start a Conversation</h2>
+      <p class="section-sub" style="margin-bottom:32px;">Talk to MindfulBot — your CBT-based AI companion available any
+        time.</p>
+      <div class="chat-layout">
+        <div class="chat-sidebar">
+          <div class="chat-sidebar-header">🧩 CBT Tools</div>
+          <ul>
+            <li onclick="openThoughtRecord()">🧩 Thought Record</li>
+            <li onclick="openMoodModal()">📊 Mood Tracker</li>
+            <li onclick="scrollToSection('breathing')">🌬️ Breathing Exercise</li>
+            <li onclick="askBot('Give me top 5 coping strategies')">💡 Coping Strategies</li>
+          </ul>
+          <h5>Resources</h5>
+          <a href="#" onclick="askBot('Explain what CBT is and how it helps')">📚 Learn About CBT</a>
+          <a href="#" onclick="askBot('Give me crisis support resources for students')">🆘 Crisis Support</a>
+          <a href="#" onclick="askBot('Student wellness and self-care tips')">🎓 Student Wellness</a>
+          <a href="#" onclick="askBot('What is mindfulness and how to practice it')">🌿 Mindfulness Guide</a>
+        </div>
+        <div class="chat-main">
+          <div class="chat-top">
+            <div class="chat-top-left">
+              <div class="bot-avatar-circle">🧠</div>
+              <div class="info">
+                <strong>MindfulBot</strong>
+                <span><span class="status-dot"></span>Online · CBT-Based Support</span>
+              </div>
+            </div>
+            <div class="mood-bar">
+              <span>Mood:</span>
+              <span id="moodStatus">🙂 Neutral</span>
+            </div>
+          </div>
+          <div class="session-bar">
+            <span id="sessionLabel">Session progress</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="sessionProgress"></div>
+            </div>
+          </div>
+          <div id="chat-box">
+            <div class="msg bot">
+              <span class="sender">MindfulBot</span>
+              Hello! 👋 I'm MindfulBot, your CBT-based mental wellness companion.<br><br>
+              I'm here to help you manage academic stress, anxiety, or any emotional challenge. Everything you share
+              here is private and judgment-free.<br><br>
+              <strong>How are you feeling today?</strong> You can also click any tool in the sidebar to get started.
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <input id="user-input" type="text" placeholder="Share how you're feeling, or ask anything..." />
+            <button id="send-btn">Send ↗</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="test-header">
+        <div>
+          <p class="section-label">Student Testimonials</p>
+          <h2 class="section-title">Overall satisfaction rating</h2>
+          <div class="stars">★★★★★</div>
+          <p style="color:var(--text-light);font-size:14px;">Based on 1,200+ student sessions</p>
+        </div>
+        <div class="rating-badge">⭐ 4.8 / 5.0 Rating</div>
+      </div>
+      <div class="test-grid">
+        <div class="test-card">
+          <p>The breathing exercises saved me during my semester finals. I went from full panic mode to calm in under 2
+            minutes. I recommend this to every student I know.</p>
+          <div class="test-author">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80&fit=crop&crop=face"
+              alt="Priya" />
+            <div>
+              <strong>Priya S.</strong>
+              <span>B.Tech, IIT Delhi</span>
+            </div>
+          </div>
+        </div>
+        <div class="test-card">
+          <p>The thought record tool helped me realize how distorted my thinking was. It's like having a therapist in
+            your pocket — available whenever the anxiety hits.</p>
+          <div class="test-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80&fit=crop&crop=face"
+              alt="Arjun" />
+            <div>
+              <strong>Arjun M.</strong>
+              <span>MBA, IIM Bangalore</span>
+            </div>
+          </div>
+        </div>
+        <div class="test-card">
+          <p>I was skeptical at first, but MindfulBot actually listens. The coping strategies it suggested for my social
+            anxiety were spot-on and genuinely helped me open up.</p>
+          <div class="test-author">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80&fit=crop&crop=face"
+              alt="Neha" />
+            <div>
+              <strong>Neha K.</strong>
+              <span>MBBS, AIIMS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner" id="contact">
+    <div class="cta-inner">
+      <h2>Looking for the best mental wellness support?</h2>
+      <p>Join 10,000+ students who have found clarity, calm, and coping skills through MindfulBot. Start your first
+        session — it's completely free.</p>
+      <div class="cta-form">
+        <input type="email" placeholder="Enter your student email..." />
+        <button onclick="scrollToSection('chat')">Start Free →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">🧠 MindfulBot</div>
+        <p>A CBT-based AI mental wellness companion for students. Providing accessible, evidence-based emotional support
+          24 hours a day.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#tools">CBT Tools</a></li>
+          <li><a href="#chat">Chat Now</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="#">Learn About CBT</a></li>
+          <li><a href="#">Coping Strategies</a></li>
+          <li><a href="#">Student Wellness</a></li>
+          <li><a href="#">Crisis Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Helplines</h5>
+        <ul>
+          <li><a href="tel:9152987821">iCall: 9152987821</a></li>
+          <li><a href="tel:08046110007">NIMHANS: 080-46110007</a></li>
+          <li><a href="tel:1800599019">Vandrevala: 1800-599-0019</a></li>
+          <li><a href="tel:4166456890">iCare: 4166456890</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 MindfulBot. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Service</span>
+    </div>
+    <p class="disclaimer-text">⚠️ MindfulBot is for educational and supportive purposes only. It is not a substitute for
+      professional mental health care. If you are experiencing a mental health crisis, please contact emergency services
+      or a mental health professional immediately.</p>
+  </footer>
+
+  <!-- MOOD MODAL -->
+  <div class="modal-overlay" id="moodModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeMoodModal()">✕</button>
+      <h3>📊 Mood Check-In</h3>
+      <p>How are you feeling right now? Be honest — this is your safe space.</p>
+      <div class="mood-emojis">
+        <span class="mood-emoji" onclick="selectMood(this,'😄 Great')">😄</span>
+        <span class="mood-emoji" onclick="selectMood(this,'🙂 Good')">🙂</span>
+        <span class="mood-emoji" onclick="selectMood(this,'😐 Okay')">😐</span>
+        <span class="mood-emoji" onclick="selectMood(this,'😟 Low')">😟</span>
+        <span class="mood-emoji" onclick="selectMood(this,'😢 Sad')">😢</span>
+        <span class="mood-emoji" onclick="selectMood(this,'😰 Anxious')">😰</span>
+        <span class="mood-emoji" onclick="selectMood(this,'😤 Frustrated')">😤</span>
+        <span class="mood-emoji" onclick="selectMood(this,'😴 Exhausted')">😴</span>
+      </div>
+      <textarea id="moodNote" placeholder="What's on your mind? (optional)"></textarea>
+      <button class="btn-primary" style="width:100%;border:none;" onclick="saveMood()">Save Mood Entry</button>
+    </div>
+  </div>
+
+  <!-- THOUGHT RECORD MODAL -->
+  <div class="modal-overlay" id="thoughtModal">
+    <div class="modal" style="max-width:560px;">
+      <button class="modal-close" onclick="closeThoughtModal()">✕</button>
+      <h3>🧩 CBT Thought Record</h3>
+      <p>Challenge negative automatic thoughts using the CBT framework.</p>
+      <div class="thought-steps">
+        <div>
+          <label>1. Situation — What happened?</label>
+          <input type="text" id="t1" placeholder="Describe the triggering situation..." />
+        </div>
+        <div>
+          <label>2. Automatic Thought — What went through your mind?</label>
+          <input type="text" id="t2" placeholder="e.g. I'm going to fail the exam" />
+        </div>
+        <div>
+          <label>3. Emotion — What did you feel? (Rate 0–100%)</label>
+          <input type="text" id="t3" placeholder="e.g. Anxious 80%" />
+        </div>
+        <div>
+          <label>4. Evidence For this thought</label>
+          <textarea id="t4" rows="2" placeholder="What supports this thought?"></textarea>
+        </div>
+        <div>
+          <label>5. Evidence Against this thought</label>
+          <textarea id="t5" rows="2" placeholder="What contradicts this thought?"></textarea>
+        </div>
+      </div>
+      <br>
+      <button class="btn-primary" style="width:100%;border:none;" onclick="analyzeThought()">Analyze with MindfulBot
+        →</button>
+    </div>
+  </div>
+
+  <script>
+    // ── NAVIGATION ──
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    });
+    function scrollToSection(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ── TOOLS FILTER ──
+    function filterTools(cat) {
+      document.querySelectorAll('.tools-sidebar li').forEach(li => li.classList.remove('active'));
+      event.target.classList.add('active');
+      document.querySelectorAll('.tool-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+      });
+    }
+
+    // ── CHAT ──
+    const chatBox = document.getElementById('chat-box');
+    const userInput = document.getElementById('user-input');
+    let msgCount = 0;
+    const moodMap = {
+      stress: ['😟 Stressed', '#e74c3c'],
+      anxious: ['😰 Anxious', '#e67e22'],
+      sad: ['😢 Sad', '#3498db'],
+      happy: ['😊 Happy', '#2ecc71'],
+      overwhelmed: ['😩 Overwhelmed', '#9b59b6'],
+      calm: ['😌 Calm', '#1abc9c'],
+      neutral: ['🙂 Neutral', '#95a5a6']
+    };
+
+    function detectMood(text) {
+      const t = text.toLowerCase();
+      if (t.includes('stress') || t.includes('pressure') || t.includes('exam')) return 'stress';
+      if (t.includes('anxious') || t.includes('anxiety') || t.includes('worried')) return 'anxious';
+      if (t.includes('sad') || t.includes('depress') || t.includes('cry')) return 'sad';
+      if (t.includes('happy') || t.includes('great') || t.includes('good')) return 'happy';
+      if (t.includes('overwhelm') || t.includes('can\'t cope') || t.includes('too much')) return 'overwhelmed';
+      if (t.includes('calm') || t.includes('relax') || t.includes('peaceful')) return 'calm';
+      return null;
+    }
+
+    function updateMood(mood) {
+      const el = document.getElementById('moodStatus');
+      if (moodMap[mood]) { el.textContent = moodMap[mood][0]; el.style.color = moodMap[mood][1]; }
+    }
+
+    function updateProgress() {
+      msgCount++;
+      const pct = Math.min(msgCount * 10, 100);
+      document.getElementById('sessionProgress').style.width = pct + '%';
+      document.getElementById('sessionLabel').textContent = `Session: ${msgCount} exchanges`;
+    }
+
+    function appendMessage(role, text) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + role;
+      const label = role === 'user' ? 'You' : 'MindfulBot';
+      div.innerHTML = `<span class="sender">${label}</span>${text}`;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return div;
+    }
+
+    function showTyping() {
+      const div = document.createElement('div');
+      div.className = 'msg bot';
+      div.id = 'typing';
+      div.innerHTML = `<span class="sender">MindfulBot</span><span class="typing-indicator"><span></span><span></span><span></span></span>`;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function removeTyping() {
+      document.getElementById('typing')?.remove();
+    }
+
+    async function sendMessage(text) {
+      if (!text.trim()) return;
+      appendMessage('user', text);
+      userInput.value = '';
+      updateProgress();
+      const mood = detectMood(text);
+      if (mood) updateMood(mood);
+      showTyping();
+
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514',
+            max_tokens: 1000,
+            system: `You are MindfulBot, a compassionate CBT-based mental wellness companion for students. 
+You help with academic stress, anxiety, emotional challenges, and building resilience using Cognitive Behavioral Therapy principles.
+Guidelines:
+- Always be warm, empathetic, and non-judgmental
+- Use CBT techniques: thought challenging, behavioral activation, grounding exercises
+- Keep responses concise but meaningful (3-5 sentences typically)
+- If someone shows signs of crisis, ALWAYS provide helplines: iCall (9152987821), NIMHANS (080-46110007)
+- Use emojis sparingly to feel friendly
+- Suggest specific coping strategies when relevant
+- Never diagnose conditions or replace professional care
+- If asked about exercises, explain them step-by-step`,
+            messages: [{ role: 'user', content: text }]
+          })
+        });
+        const data = await res.json();
+        removeTyping();
+        const reply = data.content?.[0]?.text || "I'm here for you. Could you tell me more about how you're feeling?";
+        appendMessage('bot', reply);
+      } catch (err) {
+        removeTyping();
+        appendMessage('bot', "I'm having trouble connecting right now. Please try again — I'm here for you. 💙");
+      }
+    }
+
+    document.getElementById('send-btn').addEventListener('click', () => sendMessage(userInput.value));
+    userInput.addEventListener('keypress', e => { if (e.key === 'Enter') sendMessage(userInput.value); });
+
+    function askBot(text) {
+      scrollToSection('chat');
+      setTimeout(() => sendMessage(text), 600);
+    }
+
+    // ── BREATHING EXERCISE ──
+    let breathingActive = false;
+    let breatheInterval = null;
+    let breatheCycle = 0;
+    const phases = [
+      { label: 'Inhale...', duration: 4000, scale: '1.5' },
+      { label: 'Hold...', duration: 7000, scale: '1.5' },
+      { label: 'Exhale...', duration: 8000, scale: '1' }
+    ];
+
+    function toggleBreathing() {
+      if (breathingActive) {
+        clearTimeout(breatheInterval);
+        breathingActive = false;
+        document.getElementById('breatheBtn').textContent = '▶ Start Exercise';
+        document.getElementById('breatheLabel').textContent = 'Press Start';
+        document.getElementById('breatheCircle').style.transform = '';
+        document.getElementById('breatheCount').textContent = 'Cycle: 0 / 4';
+      } else {
+        breathingActive = true;
+        breatheCycle = 0;
+        document.getElementById('breatheBtn').textContent = '⏹ Stop';
+        runBreathPhase(0);
+      }
+    }
+
+    function runBreathPhase(idx) {
+      if (!breathingActive) return;
+      if (idx === 0) { breatheCycle++; document.getElementById('breatheCount').textContent = `Cycle: ${breatheCycle} / 4`; }
+      const phase = phases[idx];
+      document.getElementById('breatheLabel').textContent = phase.label;
+      document.getElementById('breatheCircle').style.transform = `scale(${phase.scale})`;
+      breatheInterval = setTimeout(() => {
+        if (!breathingActive) return;
+        const next = (idx + 1) % phases.length;
+        runBreathPhase(next);
+        if (breatheCycle >= 4 && next === 0) { breathingActive = false; document.getElementById('breatheBtn').textContent = '▶ Start Exercise'; document.getElementById('breatheLabel').textContent = 'Well done! 🎉'; }
+      }, phase.duration);
+    }
+
+    // ── MOOD MODAL ──
+    let selectedMood = '🙂 Neutral';
+    function openMoodModal() { document.getElementById('moodModal').classList.add('open'); }
+    function closeMoodModal() { document.getElementById('moodModal').classList.remove('open'); }
+    function selectMood(el, mood) {
+      document.querySelectorAll('.mood-emoji').forEach(e => e.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedMood = mood;
+    }
+    function saveMood() {
+      document.getElementById('moodStatus').textContent = selectedMood;
+      const note = document.getElementById('moodNote').value;
+      closeMoodModal();
+      if (note) askBot(`I'm feeling ${selectedMood.split(' ')[1].toLowerCase()}. ${note}`);
+      else appendMessage('bot', `Mood logged as <strong>${selectedMood}</strong>. 📊 Thank you for checking in! Would you like to talk about how you're feeling, or try a coping exercise? 💙`);
+    }
+
+    // ── THOUGHT RECORD ──
+    function openThoughtRecord() { document.getElementById('thoughtModal').classList.add('open'); }
+    function closeThoughtModal() { document.getElementById('thoughtModal').classList.remove('open'); }
+    function analyzeThought() {
+      const sit = document.getElementById('t1').value;
+      const auto = document.getElementById('t2').value;
+      const emo = document.getElementById('t3').value;
+      const evFor = document.getElementById('t4').value;
+      const evAgainst = document.getElementById('t5').value;
+      if (!sit || !auto) { alert('Please fill in at least the situation and automatic thought.'); return; }
+      closeThoughtModal();
+      const prompt = `I completed a CBT thought record. Situation: "${sit}". Automatic thought: "${auto}". Emotion: "${emo}". Evidence for: "${evFor}". Evidence against: "${evAgainst}". Please help me challenge and reframe this thought using CBT techniques.`;
+      askBot(prompt);
+    }
+
+    // Close modals on overlay click
+    document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); }));
+  </script>
+</body>
+
+</html>
